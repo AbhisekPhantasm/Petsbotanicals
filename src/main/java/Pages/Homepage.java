@@ -42,6 +42,9 @@ public class Homepage {
 	@FindBy(xpath = "//button[text()='Read More ']")
 	private WebElement readMore;
 	
+	@FindBy(xpath = "(//img[@alt='logo'])[1]")
+	private WebElement homeLogo;
+	
 	public WebElement getRightArrow() {
 		return rightArrow;
 	}
@@ -64,11 +67,11 @@ public class Homepage {
 			
 			actionsUtils.click(firstBanner);
 			Thread.sleep(2000);
-			driver.navigate().back();
+			actionsUtils.click(homeLogo);
 			
 			actionsUtils.click(secondBanner);
 			Thread.sleep(2000);
-			driver.navigate().back();
+			actionsUtils.click(homeLogo);
 			
 		} catch (Exception e) {
 			System.out.println("Dynamic data not interactable");

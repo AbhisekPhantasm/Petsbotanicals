@@ -29,65 +29,35 @@ public class Categories {
 	@FindBy(xpath = "//a[@class='categories-button-active']")
 	private WebElement all_Categories;
 	
-	@FindBy(xpath = "//a[normalize-space()='D8FLIGHT']")
-	private WebElement D8FLIGHT;
+	@FindBy(xpath = "//a[normalize-space()='Capsules']")
+	private WebElement Capsules;
 	
-	@FindBy(xpath = "//a[normalize-space()='HITTZY']")
-	private WebElement HITTZY;
+	@FindBy(xpath = "//a[normalize-space()='Tinctures']")
+	private WebElement Tinctures;
 	
-	@FindBy(xpath = "//a[normalize-space()='PETS BOTANICALS']")
-	private WebElement PETS_BOTANICALS;
-	
-	@FindBy(xpath = "//a[normalize-space()='THINK BOTANICALS']")
-	private WebElement THINK_BOTANICALS;
-	
-	@FindBy(xpath = "//a[normalize-space()='ZIO']")
-	private WebElement ZIO;
-	
-	@FindBy(xpath = "//a[normalize-space()='SWEET-MARY']")
-	private WebElement SWEET_MARY;
+	@FindBy(xpath = "//a[normalize-space()='Topicals']")
+	private WebElement Topicals;
 	
 	
 	public void CheckAllCategory() throws InterruptedException {
 		
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-		
-		actionsUtils.moveToAndClick(all_Categories, D8FLIGHT);
-		List<WebElement> products =  driver.findElements(By.cssSelector("a[class=\"text-muted text-decoration-none hover-text-warning\"]"));
-		System.out.println("Total products found: " + products.size());
-		Thread.sleep(6000);
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+		Thread.sleep(5000);
+		actionsUtils.moveToAndClick(all_Categories, Capsules);
+		System.out.println("Capsule clicked");
+		List<WebElement> productsElement = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.cssSelector("a[class='text-dark text-decoration-none hover-text-warning']")));
+		System.out.println("Total products found: " + productsElement.size());
 		driver.navigate().back();
 		
-		actionsUtils.moveToAndClick(all_Categories, HITTZY);
-		products =  driver.findElements(By.cssSelector("a[class=\"text-muted text-decoration-none hover-text-warning\"]"));
-		System.out.println("Total products found: " + products.size());
-		Thread.sleep(6000);
+		actionsUtils.moveToAndClick(all_Categories, Tinctures);
+		productsElement = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.cssSelector("a[class='text-dark text-decoration-none hover-text-warning']")));
+		System.out.println("Total products found: " + productsElement.size());
 		driver.navigate().back();
 		
-		actionsUtils.moveToAndClick(all_Categories, PETS_BOTANICALS);
-		products =  driver.findElements(By.cssSelector("a[class=\"text-muted text-decoration-none hover-text-warning\"]"));
-		System.out.println("Total products found: " + products.size());
-		Thread.sleep(6000);
+		actionsUtils.moveToAndClick(all_Categories, Topicals);
+		productsElement = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.cssSelector("a[class='text-dark text-decoration-none hover-text-warning']")));
+		System.out.println("Total products found: " + productsElement.size());
 		driver.navigate().back();
-		
-		actionsUtils.moveToAndClick(all_Categories, THINK_BOTANICALS);
-		products =  driver.findElements(By.cssSelector("a[class=\"text-muted text-decoration-none hover-text-warning\"]"));
-		System.out.println("Total products found: " + products.size());
-		Thread.sleep(6000);
-		driver.navigate().back();
-		
-		actionsUtils.moveToAndClick(all_Categories, ZIO);
-		products =  driver.findElements(By.cssSelector("a[class=\"text-muted text-decoration-none hover-text-warning\"]"));
-		System.out.println("Total products found: " + products.size());
-		Thread.sleep(6000);
-		driver.navigate().back();
-		
-		actionsUtils.moveToAndClick(all_Categories, SWEET_MARY);
-		products =  driver.findElements(By.cssSelector("a[class=\"text-muted text-decoration-none hover-text-warning\"]"));
-		System.out.println("Total products found: " + products.size());
-		Thread.sleep(6000);
-		driver.navigate().back();
-		
 		
 	}
 	

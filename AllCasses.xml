@@ -1,0 +1,19 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="OrderStressSuite">
+
+    <test name="AllTests">
+        <classes>
+            <class name="TestCase.HomePage_Test"/>
+            <class name="TestCase.Search_Test"/>
+            <class name="TestCase.ShopPage_Test"/>
+            <class name="TestCase.All_Category"/>
+            <class name="TestCase.ShopPage_Test"/>
+            <class name="TestCase.Login_Test"/>
+            <class name="TestCase.Register_Test"/>
+            <class name="TestCase.SubscribeNewslatter"/>
+            <class name="TestCase.ContactPage_Test"/>
+            <class name="TestCase.Cart_Test"/>
+        </classes>
+    </test>
+
+</suite>

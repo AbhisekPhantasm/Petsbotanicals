@@ -48,7 +48,7 @@ public class Contact {
     @FindBy(xpath = "//button[@class='swal2-confirm swal2-styled']")
     private WebElement okBtn;
 
-    @FindBy(css = "input[class='bg-dark text-white ']")
+    @FindBy(css = "input[class=\"bg-light text-dark \"]")
     private WebElement subEmail;
 
     @FindBy(xpath = "(//button[@type='submit'][normalize-space()='Subscribe'])[1]")
@@ -60,7 +60,7 @@ public class Contact {
 
     public void ContactForm() throws InterruptedException {
 
-        actionsUtils.click(contactLink);
+        actionsUtils.moveToAndClick(contactLink, contactLink);
         actionsUtils.sendKeys(firstname, "Test Name");
         actionsUtils.sendKeys(emailInput, "abhisek@phantasm.co.in");
         actionsUtils.sendKeys(phoneNumber, "9854791150");
@@ -76,21 +76,25 @@ public class Contact {
         System.out.println("✅ Contact form submitted successfully!");
     }
     
-    public void Subscribe() {
+    public void Subscribe() throws InterruptedException {
 		
+    	actionsUtils.moveToAndClick(contactLink, contactLink);
     	actionsUtils.scrollToElement(subEmail);
-    	actionsUtils.sendKeys(subEmail, "abhisek+4@phantasm.co.in");
-    	actionsUtils.click(subscribeBtn);
+    	actionsUtils.sendKeys(subEmail, "abhisek+1@phantasm.co.in");
+    	wait.until(ExpectedConditions.visibilityOf(subscribeBtn));
+    	actionsUtils.moveToAndClick(subscribeBtn, subscribeBtn);
     	wait.until(ExpectedConditions.visibilityOf(ok2));
         actionsUtils.click(ok2);
         
 	}
     
-    public void AlreadySubscribe() {
+    public void AlreadySubscribe() throws InterruptedException {
 		
+    	actionsUtils.moveToAndClick(contactLink, contactLink);
     	actionsUtils.scrollToElement(subEmail);
     	actionsUtils.sendKeys(subEmail, "abhisek@phantasm.co.in");
-    	actionsUtils.click(subscribeBtn);
+    	wait.until(ExpectedConditions.visibilityOf(subscribeBtn));
+    	actionsUtils.moveToAndClick(subscribeBtn, subscribeBtn);
     	wait.until(ExpectedConditions.visibilityOf(ok2));
         actionsUtils.click(ok2);
         

@@ -15,10 +15,10 @@ public class Cart_Test extends Base{
         cart = new Cart(driver);  
         cart.addToCart();
         cart.CartToCheckout();
-        cart.CartTestCases();
+        
     }
 
-    @Test(priority = 2, enabled = false)
+    @Test(priority = 2)
     public void testCartTestCases() throws InterruptedException {
     
         cart = new Cart(driver);

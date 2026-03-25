@@ -11,11 +11,11 @@ public class ShopPage_Test extends Base{
 	ShopPage shopPage;
 	
 	@Test
-	public void FilterNavigate() throws InterruptedException {
+	public void Shorting() throws InterruptedException {
 		
 		shopPage = new ShopPage(driver);
 		
-		shopPage.ShopPage();
+		shopPage.ShopPage(); 
 		
 	}
 	

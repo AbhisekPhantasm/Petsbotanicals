@@ -28,8 +28,8 @@ public class ShopPage {
     }
     
     
-    @FindBy(xpath = "(//a[normalize-space()='Shop'])[1]")
-    private WebElement shopPage;
+    @FindBy(xpath = "(//a[text()='Shop'])[1]")
+    private WebElement shopele;
     
     @FindBy(css = "a[style=\"text-decoration: none;\"]")
     private WebElement productstitle;
@@ -46,26 +46,40 @@ public class ShopPage {
     private WebElement SweetMerry;
     
    
-    public void ShopPage() {
-		
-    	Select select = new Select((WebElement) driver);   
-    	
-    	actionsUtils.click(shopPage);
+    public void ShopPage() throws InterruptedException {
+
+    	actionsUtils.click(shopele);
     	List<WebElement> products =  driver.findElements(By.cssSelector("a[style='text-decoration: none;']"));
 		System.out.println("Total products found: " + products.size());
 		
-		actionsUtils.click(SortSelect); 
+		Select select = new Select(SortSelect);
 		select.selectByValue("latest");
-
+		
 		List<WebElement> productPrice = driver.findElements(By.cssSelector("span[class='text-dark']"));
-		System.out.println("Total products found: " + productPrice.size());
-
+		System.out.println("Total latest products found: " + productPrice.size());
 		for (WebElement price : productPrice) {
 		    System.out.print("Price: " + price.getText());
 		}
-
+		System.out.println();
 		
-    	
+		select.selectByValue("price_asc");
+		
+		List<WebElement> productPrice1 = driver.findElements(By.cssSelector("span[class='text-dark']"));
+		System.out.println("Total Low to High products found: " + productPrice1.size());
+		for (WebElement price : productPrice1) {
+		    System.out.print("Price: " + price.getText());
+		}
+		System.out.println();
+		
+		select.selectByValue("price_desc");
+		
+		List<WebElement> productPrice2 = driver.findElements(By.cssSelector("span[class='text-dark']"));
+		System.out.println("Total High to Low products found: " + productPrice2.size());
+		for (WebElement price : productPrice2) {
+		    System.out.print("Price: " + price.getText());
+		}
+		System.out.println();
+		
 	}
     
     

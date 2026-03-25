@@ -37,7 +37,7 @@ public class Base {
 	public void teardown() throws InterruptedException {
 		//Shutdown browser
 		Thread.sleep(2000);
-//		driver.quit();
+		driver.quit();
 	}
 	
 

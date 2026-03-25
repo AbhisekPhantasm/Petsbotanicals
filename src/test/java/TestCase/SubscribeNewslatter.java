@@ -11,7 +11,7 @@ public class SubscribeNewslatter extends Base{
 	Contact contactPage;
 	
 	@Test
-	public void subscribe() {
+	public void subscribe() throws InterruptedException {
 		
 		contactPage = new Contact(driver);
 		contactPage.Subscribe();

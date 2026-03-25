@@ -38,31 +38,31 @@ public class Cart {
 		
 	}
 	
-	@FindBy(xpath = "(//a[@class='add text-dark'])[1]") 
+	@FindBy(xpath = "(//a[@class='add  text-light'])[1]") 
 	private WebElement product1;
 
-	@FindBy(xpath = "(//a[@class='add text-dark'])[2]") 
+	@FindBy(xpath = "(//a[@class='add  text-light'])[2]") 
 	private WebElement product2;
 
-	@FindBy(xpath = "(//a[@class='add text-dark'])[3]") 
+	@FindBy(xpath = "(//a[@class='add  text-light'])[3]") 
 	private WebElement product3;
 	
-	@FindBy(xpath = "(//a[@class='add text-dark'])[4]") 
+	@FindBy(xpath = "(//a[@class='add  text-light'])[4]") 
 	private WebElement product4;
 	
-	@FindBy(xpath = "(//a[@class='add text-dark'])[5]") 
+	@FindBy(xpath = "(//a[@class='add  text-light'])[5]") 
 	private WebElement product5;
 
-	@FindBy(xpath = "(//a[@class='add text-dark'])[6]") 
+	@FindBy(xpath = "(//a[@class='add  text-light'])[6]") 
 	private WebElement product6;
 	
-	@FindBy(xpath = "(//a[@class='add text-dark'])[7]") 
+	@FindBy(xpath = "(//a[@class='add  text-light'])[7]") 
 	private WebElement product7;
 	
-	@FindBy(xpath = "(//a[@class='add text-dark'])[8]") 
+	@FindBy(xpath = "(//a[@class='add  text-light'])[8]") 
 	private WebElement product8;
 	
-	@FindBy(xpath = "(//a[@class='add text-dark'])[9]") 
+	@FindBy(xpath = "(//a[@class='add  text-light'])[9]") 
 	private WebElement product9;
 	
 	@FindBy(xpath = "//button[normalize-space()='ADD TO CART']")
@@ -83,15 +83,15 @@ public class Cart {
 		actionsUtils.click(shopPage);
 		System.out.println("Shop page clicked");
 
-		List<WebElement> products =  driver.findElements(By.cssSelector("a[class='text-muted text-decoration-none hover-text-warning']"));
+		List<WebElement> products =  driver.findElements(By.cssSelector("a[class='text-dark text-decoration-none hover-text-warning']"));
 		System.out.println("Total products found: " + products.size());
 
 		actionsUtils.click(product1);
 		try {
 		    actionsUtils.moveToAndClick(addToCart, addToCart);
 		    System.out.println("Product added successfully");
-		    driver.navigate().back();
 		    actionsUtils.safeClick(closeSideCart);
+		    driver.navigate().back();
 
 		} catch (Exception e) {
 		    System.out.println("Product Out Of Stock");
@@ -102,8 +102,8 @@ public class Cart {
     	try {
 		    actionsUtils.moveToAndClick(addToCart, addToCart);
 		    System.out.println("Product added successfully");
-		    driver.navigate().back();
 		    actionsUtils.safeClick(closeSideCart);
+		    driver.navigate().back();
 
 		} catch (Exception e) {
 		    System.out.println("Product Out Of Stock");
@@ -115,8 +115,8 @@ public class Cart {
 		try {
 		    actionsUtils.moveToAndClick(addToCart, addToCart);
 		    System.out.println("Product added successfully");
-		    driver.navigate().back();
 		    actionsUtils.safeClick(closeSideCart);
+		    driver.navigate().back();
 
 		} catch (Exception e) {
 		    System.out.println("Product Out Of Stock");
@@ -127,8 +127,8 @@ public class Cart {
 		try {
 		    actionsUtils.moveToAndClick(addToCart, addToCart);
 		    System.out.println("Product added successfully");
-		    driver.navigate().back();
 		    actionsUtils.safeClick(closeSideCart);
+		    driver.navigate().back();
 
 		} catch (Exception e) {
 		    System.out.println("Product Out Of Stock");
@@ -139,8 +139,8 @@ public class Cart {
 		try {
 		    actionsUtils.moveToAndClick(addToCart, addToCart);
 		    System.out.println("Product added successfully");
-		    driver.navigate().back();
 		    actionsUtils.safeClick(closeSideCart);
+		    driver.navigate().back();
 
 		} catch (Exception e) {
 		    System.out.println("Product Out Of Stock");
@@ -153,8 +153,8 @@ public class Cart {
 		try {
 		    actionsUtils.moveToAndClick(addToCart, addToCart);
 		    System.out.println("Product added successfully");
-		    driver.navigate().back();
 		    actionsUtils.safeClick(closeSideCart);
+		    driver.navigate().back();
 
 		} catch (Exception e) {
 		    System.out.println("Product Out Of Stock");
@@ -167,8 +167,8 @@ public class Cart {
 		try {
 		    actionsUtils.moveToAndClick(addToCart, addToCart);
 		    System.out.println("Product added successfully");
-		    driver.navigate().back();
 		    actionsUtils.safeClick(closeSideCart);
+		    driver.navigate().back();
 
 		} catch (Exception e) {
 		    System.out.println("Product Out Of Stock");
@@ -181,8 +181,8 @@ public class Cart {
 		try {
 		    actionsUtils.moveToAndClick(addToCart, addToCart);
 		    System.out.println("Product added successfully");
-		    driver.navigate().back();
 		    actionsUtils.safeClick(closeSideCart);
+		    driver.navigate().back();
 
 		} catch (Exception e) {
 		    System.out.println("Product Out Of Stock");
@@ -195,8 +195,8 @@ public class Cart {
 		try {
 		    actionsUtils.moveToAndClick(addToCart, addToCart);
 		    System.out.println("Product added successfully");
-		    driver.navigate().back();
 		    actionsUtils.safeClick(closeSideCart);
+		    driver.navigate().back();
 
 		} catch (Exception e) {
 		    System.out.println("Product Out Of Stock");
@@ -211,7 +211,7 @@ public class Cart {
 	@FindBy(css = "h4[class='jsx-eec4b90b18d4df2e text-body']")
 	private	WebElement productprices;
 
-	@FindBy(css = "a[class='btn custom-button']")
+	@FindBy(css = "a[class='btn  btn-active custom-button']")
 	private WebElement proceedCheckout;
 
 	@FindBy(css = "input[name='shipping_first_name']")
@@ -265,8 +265,8 @@ public class Cart {
 	public void CartToCheckout() throws InterruptedException {
 		
 		// actionsUtils.click(cart);
-		driver.navigate().to("https://dailydosegoods.com/shop-cart");
-
+		driver.navigate().to("https://petsbotanicals.com/shop-cart");
+		Thread.sleep(10000);
 		List<WebElement> rows = driver.findElements(By.cssSelector("table.table tbody tr"));
 		List<WebElement> productPrices = driver.findElements(By.cssSelector("h4.jsx-eec4b90b18d4df2e.text-body"));
 		for (WebElement price : productPrices) {
@@ -317,7 +317,7 @@ public class Cart {
 		*/
 	}
 
-	@FindBy(css = "span[class='btn custom-button']")
+	@FindBy(css = "span[class='btn btn-active custom-button']")
 	private WebElement clearCart;
 
 	@FindBy(css = "button[class='swal2-confirm swal-confirm swal2-styled']")
@@ -334,6 +334,7 @@ public class Cart {
 	
 	public void CartTestCases() throws InterruptedException {
 		
+		wait.until(ExpectedConditions.visibilityOf(shopPage));
 		actionsUtils.click(shopPage);
 		System.out.println("Shop page clicked2");
 
@@ -341,15 +342,15 @@ public class Cart {
 		try {
 		    actionsUtils.moveToAndClick(addToCart, addToCart);
 		    System.out.println("Product added successfully");
-		    driver.navigate().back();
 		    actionsUtils.safeClick(closeSideCart);
+		    driver.navigate().back();
 
 		} catch (Exception e) {
 		    System.out.println("Product Out Of Stock");
 		    driver.navigate().back();
 		}
 
-		driver.navigate().to("https://dailydosegoods.com/shop-cart");
+		driver.navigate().to("https://petsbotanicals.com/shop-cart");
 		
 		wait.until(ExpectedConditions.visibilityOf(increase));
 		actionsUtils.click(increase);
@@ -373,8 +374,8 @@ public class Cart {
 		try {
 		    actionsUtils.moveToAndClick(addToCart, addToCart);
 		    System.out.println("Product added successfully");
-		    driver.navigate().back();
 		    actionsUtils.safeClick(closeSideCart);
+		    driver.navigate().back();
 
 		} catch (Exception e) {
 		    System.out.println("Product Out Of Stock");
@@ -382,7 +383,8 @@ public class Cart {
 			}
 		}
 		
-		driver.navigate().to("https://dailydosegoods.com/shop-cart");
+		driver.navigate().to("https://petsbotanicals.com/shop-cart");
+		Thread.sleep(10000);
 		wait.until(ExpectedConditions.visibilityOf(clearCart));
 		actionsUtils.click(clearCart);
 		

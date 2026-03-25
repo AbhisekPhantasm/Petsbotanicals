@@ -16,8 +16,7 @@ public class ContactPage_Test extends Base{
 	@Test
 	public void contactForm() throws InterruptedException {
 		
-		contactPage = new Contact(driver);
-		
+		contactPage = new Contact(driver);	
 		contactPage.ContactForm();	
 		
 	}
